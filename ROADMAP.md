@@ -85,17 +85,17 @@ Provide an interactive terminal review for approving, renaming, merging, or reje
 
 ## 16. Packaging and Automation Interfaces — Local Installer Implemented; Publishing Planned
 
-JFO now builds standard wheel and source distributions, installs into an isolated user environment with uv or pipx, exposes `jfo --version` and `jfo doctor`, and runs independently of the source checkout. Publish the package to PyPI, host the installer behind a signed release URL, and add a Homebrew tap. Prefer a native installer plus Homebrew/PyPI over an npm shim that would add Node solely to launch Python. Machine-readable JSON output, stable documented exit codes, update checks, and automation integrations remain planned.
+File Goblin now builds standard wheel and source distributions, installs into an isolated user environment with uv or pipx, exposes `jfo --version` and `jfo doctor`, and runs independently of the source checkout. Publish the package to PyPI, host the installer behind a signed release URL, and add a Homebrew tap. Prefer a native installer plus Homebrew/PyPI over an npm shim that would add Node solely to launch Python. Machine-readable JSON output, stable documented exit codes, update checks, and automation integrations remain planned.
 
 ### Public rollout plan
 
-1. **Resolve release identity.** Apache-2.0 is selected and the repository is `nitinnat/jev-file-organizer`. Confirm the package name, security-reporting channel, maintainer identity, and Jev/TypeSafe naming and attribution language.
+1. **Resolve release identity.** Apache-2.0 is selected and the repository is `nitinnat/file-goblin`. The product is File Goblin, the command is `jfo`, and the PyPI name is `filing-goblin` (unreserved until first publication). Confirm the security-reporting channel, maintainer identity, and Jev/TypeSafe naming and attribution language.
 2. **Create the public repository from a sanitized source tree.** Do not copy local `.env`, caches, plans, coverage data, generated samples, or built distributions. Add the license, contribution guide, code of conduct, security policy, issue forms, and pull-request template.
 3. **Protect the repository.** Require pull requests and passing CI on the default branch. Enable secret scanning, push protection, Dependabot, private vulnerability reporting, and dependency review. Restrict workflow permissions to read-only unless a job explicitly needs more.
 4. **Establish continuous verification.** Test Python 3.12 and 3.13 on macOS and Linux. Gate merges on Ruff, the complete test suite, package build, clean-wheel installation, `twine check`, static security analysis, dependency vulnerability scanning, and a credential-pattern scan.
 5. **Rehearse distribution.** Publish a release candidate to TestPyPI from a protected GitHub environment using OIDC Trusted Publishing. Install that artifact on a clean macOS user account, run `jfo doctor`, preview a generated fixture, apply, undo, and verify uninstall/reinstall behavior.
 6. **Ship the first release.** Freeze the dependency lock, generate release notes from the implementation log, create a signed `v0.2.0` tag, publish a GitHub release, and promote the exact CI-built artifacts to PyPI through Trusted Publishing. Never store a long-lived PyPI token in GitHub.
-7. **Expand installation paths.** After the PyPI artifact is proven, host the installer at a stable HTTPS URL and add a Homebrew tap. Add an npm package only if JFO later ships signed per-platform native binaries rather than a Node-to-Python bootstrap wrapper.
+7. **Expand installation paths.** After the PyPI artifact is proven, host the installer at a stable HTTPS URL and add a Homebrew tap. Add an npm package only if File Goblin later ships signed per-platform native binaries rather than a Node-to-Python bootstrap wrapper.
 8. **Operate the launch.** Publish known limitations and privacy behavior, watch installation and classification failures, label good-first issues, and define a patch-release process. If a release is unsafe, yank the PyPI version and publish a corrected patch rather than replacing an immutable artifact.
 
 ### Release gates
