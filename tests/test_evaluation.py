@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from jev_file_organizer.evaluation import analyze, evaluate, load_manifest, write_report
-from jev_file_organizer.models import Decision, DecisionStatus
+from file_goblin.evaluation import analyze, evaluate, load_manifest, write_report
+from file_goblin.models import Decision, DecisionStatus
 
 
 def test_evaluation_counts_abstentions_and_moves(tmp_path: Path) -> None:

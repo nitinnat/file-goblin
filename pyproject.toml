@@ -1,8 +1,8 @@
 [project]
-name = "jev-file-organizer"
+name = "filing-goblin"
 version = "0.3.0"
 description = "Preview-first recursive file organization powered by Jev"
-authors = [{ name = "Jev File Organizer contributors" }]
+authors = [{ name = "File Goblin contributors" }]
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.12,<3.14"
@@ -26,15 +26,15 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/nitinnat/jev-file-organizer"
-Repository = "https://github.com/nitinnat/jev-file-organizer"
-Issues = "https://github.com/nitinnat/jev-file-organizer/issues"
+Homepage = "https://github.com/nitinnat/file-goblin"
+Repository = "https://github.com/nitinnat/file-goblin"
+Issues = "https://github.com/nitinnat/file-goblin/issues"
 
 [project.scripts]
-jfo = "jev_file_organizer.cli:app"
+jfo = "file_goblin.cli:app"
 
 [tool.poetry]
-packages = [{ include = "jev_file_organizer", from = "src" }]
+packages = [{ include = "file_goblin", from = "src" }]
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^9.0.3"

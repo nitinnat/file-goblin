@@ -1,6 +1,6 @@
 import pytest
 
-from jev_file_organizer import config, state
+from file_goblin import config, state
 
 
 @pytest.fixture(autouse=True)

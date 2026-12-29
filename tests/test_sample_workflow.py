@@ -2,11 +2,11 @@ import json
 import runpy
 from pathlib import Path
 
-from jev_file_organizer.evaluation import evaluate
-from jev_file_organizer.extraction import TextExtractor
-from jev_file_organizer.folder_config import FolderGuidance
-from jev_file_organizer.models import Decision, DecisionStatus, FileEvidence, FolderOption
-from jev_file_organizer.organizer import create_plan
+from file_goblin.evaluation import evaluate
+from file_goblin.extraction import TextExtractor
+from file_goblin.folder_config import FolderGuidance
+from file_goblin.models import Decision, DecisionStatus, FileEvidence, FolderOption
+from file_goblin.organizer import create_plan
 
 EXPECTED_FOLDERS = {
     "quarterly-business-review.txt": "Work",

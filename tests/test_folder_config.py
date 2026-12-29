@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from jev_file_organizer.folder_config import initialize_configs, load_guidance, read_folder_config
+from file_goblin.folder_config import initialize_configs, load_guidance, read_folder_config
 
 
 def test_guidance_inherits_context_and_rules_but_keeps_candidates_local(

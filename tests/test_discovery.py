@@ -3,17 +3,17 @@ from pathlib import Path
 
 import pytest
 
-from jev_file_organizer.discovery import DiscoveryCorpus, FolderIndex, build_corpus, name_variants
-from jev_file_organizer.extraction import TextExtractor
-from jev_file_organizer.folder_config import FolderGuidance
-from jev_file_organizer.models import (
+from file_goblin.discovery import DiscoveryCorpus, FolderIndex, build_corpus, name_variants
+from file_goblin.extraction import TextExtractor
+from file_goblin.folder_config import FolderGuidance
+from file_goblin.models import (
     Decision,
     DecisionStatus,
     FileEvidence,
     FolderOption,
     ProposedFolder,
 )
-from jev_file_organizer.organizer import create_intelligent_plan
+from file_goblin.organizer import create_intelligent_plan
 
 
 def test_corpus_sends_counts_and_builds_candidate_names(tmp_path: Path) -> None:

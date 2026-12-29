@@ -4,15 +4,15 @@ from types import SimpleNamespace
 
 import pytest
 
-from jev_file_organizer import cache, organizer
-from jev_file_organizer.cache import cache_paths
-from jev_file_organizer.extraction import TextExtractor
-from jev_file_organizer.folder_config import FolderGuidance, load_privacy_policy
-from jev_file_organizer.models import Decision, DecisionStatus, FileEvidence, FolderOption
-from jev_file_organizer.organizer import create_intelligent_plan, create_plan
-from jev_file_organizer.plans import resolve_collisions
-from jev_file_organizer.privacy import PrivacyError
-from jev_file_organizer.scanner import child_folders, creatable, scan
+from file_goblin import cache, organizer
+from file_goblin.cache import cache_paths
+from file_goblin.extraction import TextExtractor
+from file_goblin.folder_config import FolderGuidance, load_privacy_policy
+from file_goblin.models import Decision, DecisionStatus, FileEvidence, FolderOption
+from file_goblin.organizer import create_intelligent_plan, create_plan
+from file_goblin.plans import resolve_collisions
+from file_goblin.privacy import PrivacyError
+from file_goblin.scanner import child_folders, creatable, scan
 
 
 class KeywordClassifier:

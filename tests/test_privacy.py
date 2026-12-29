@@ -8,13 +8,13 @@ import click
 import pytest
 from typer.testing import CliRunner
 
-from jev_file_organizer.cache import cache_paths
-from jev_file_organizer.classifier import JevClassifier
-from jev_file_organizer.cli import app
-from jev_file_organizer.extraction import TextExtractor
-from jev_file_organizer.folder_config import FolderGuidance, load_privacy_policy
-from jev_file_organizer.models import FileEvidence, FolderOption
-from jev_file_organizer.privacy import PrivacyError, PrivacyPolicy
+from file_goblin.cache import cache_paths
+from file_goblin.classifier import JevClassifier
+from file_goblin.cli import app
+from file_goblin.extraction import TextExtractor
+from file_goblin.folder_config import FolderGuidance, load_privacy_policy
+from file_goblin.models import FileEvidence, FolderOption
+from file_goblin.privacy import PrivacyError, PrivacyPolicy
 
 runner = CliRunner()
 

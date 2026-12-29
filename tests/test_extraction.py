@@ -6,9 +6,9 @@ import wave
 import zipfile
 from pathlib import Path
 
-from jev_file_organizer import extraction
-from jev_file_organizer.extraction import TextExtractor, limit_pages
-from jev_file_organizer.privacy import PrivacyPolicy
+from file_goblin import extraction
+from file_goblin.extraction import TextExtractor, limit_pages
+from file_goblin.privacy import PrivacyPolicy
 
 
 def test_extracts_supported_text_and_falls_back_for_unsupported(tmp_path: Path) -> None:
@@ -150,7 +150,7 @@ def refuse(*args, **kwargs):
 socket.getaddrinfo = refuse
 socket.socket.connect = refuse
 
-from jev_file_organizer.extraction import TextExtractor
+from file_goblin.extraction import TextExtractor
 
 extractor = TextExtractor(Path(sys.argv[1]).parent, cache_enabled=False)
 for name in sys.argv[1:]:

@@ -1,18 +1,18 @@
 ---
 name: verify-plan-lifecycle
-description: Model-check JFO's plan apply, undo, rollback and crash recovery with TLA+. Use before merging any change to src/jev_file_organizer/plans.py (PlanStore.apply, undo, _roll_back, _status, _records, Journal, open_journal, move_no_replace, remove_owned_folder, remove_empty_folder, check_undo, require_real_parents, regular_identity, sync_directories) or to write_private, sync or sync_directory in state.py, or when asked whether a crash, Ctrl-C, power loss or outside process can lose or misplace a user's file.
+description: Model-check File Goblin's plan apply, undo, rollback and crash recovery with TLA+. Use before merging any change to src/file_goblin/plans.py (PlanStore.apply, undo, _roll_back, _status, _records, Journal, open_journal, move_no_replace, remove_owned_folder, remove_empty_folder, check_undo, require_real_parents, regular_identity, sync_directories) or to write_private, sync or sync_directory in state.py, or when asked whether a crash, Ctrl-C, power loss or outside process can lose or misplace a user's file.
 ---
 
 # Verify the plan lifecycle
 
-`specs/PlanLifecycle.tla` models one plan. It creates `new` and `new/sub` through randomly named staging folders, and moves `src/a` to `new/a` and `src/b` to `new/sub/b`. Each syscall and each fsynced journal line is one step. Up to two JFO processes run. Between any two steps a process can be killed or interrupted with Ctrl-C, power can fail (reverting every change not yet durable), or a rename can turn out to be unsupported (PlanError at that step, even after earlier steps succeeded). One outside action may also happen at any time: create a file (including inside a JFO folder or staging folder), create a planned folder, hard-link a file at its destination, edit a file, or delete the emptied original folder. TLC checks every interleaving.
+`specs/PlanLifecycle.tla` models one plan. It creates `new` and `new/sub` through randomly named staging folders, and moves `src/a` to `new/a` and `src/b` to `new/sub/b`. Each syscall and each fsynced journal line is one step. Up to two File Goblin processes run. Between any two steps a process can be killed or interrupted with Ctrl-C, power can fail (reverting every change not yet durable), or a rename can turn out to be unsupported (PlanError at that step, even after earlier steps succeeded). One outside action may also happen at any time: create a file (including inside a File Goblin folder or staging folder), create a planned folder, hard-link a file at its destination, edit a file, or delete the emptied original folder. TLC checks every interleaving.
 
 | Property | Plain sentence | Harm if broken |
 | --- | --- | --- |
 | NoFileLost | Every original file is reachable by some name. | User data is gone. |
-| NoClobber | JFO never replaces or removes a file or folder another process created. | A user's own file, link or folder is destroyed. |
-| Containment | JFO never creates a name outside the root. | A tampered plan writes anywhere. |
-| ApplyAtomicity | `preview` means the pre-apply tree and `applied` means the post-apply tree. Neither leaves an empty folder JFO created; a JFO folder holding an outside file stays on purpose. | The plan lies about where files are. |
+| NoClobber | File Goblin never replaces or removes a file or folder another process created. | A user's own file, link or folder is destroyed. |
+| Containment | File Goblin never creates a name outside the root. | A tampered plan writes anywhere. |
+| ApplyAtomicity | `preview` means the pre-apply tree and `applied` means the post-apply tree. Neither leaves an empty folder File Goblin created; a File Goblin folder holding an outside file stays on purpose. | The plan lies about where files are. |
 | UndoRestores | `undone` means every file is back home, under the same folder rule. | Undo reports success with files still moved. |
 | RollbackFinishes | If the user keeps rerunning jfo, a plan left `applying` ends in `preview` unless one of `_roll_back`'s refusals holds (`RollbackRefuses`). | Rollback is stuck forever. |
 | UndoFinishes | `undoing` ends in `undone` unless one of undo's refusals holds (`UndoRefuses`). | Undo is stuck forever. |
@@ -21,7 +21,7 @@ The status the properties read is `Status`, which mirrors `PlanStore._status`, t
 
 ## Coverage and sync
 
-Sync commit: `e9e250c` (main). Since `ca0ff17` only plan creation, a log level and plan-file shape validation changed, none of which the model covers. The spec describes `src/jev_file_organizer/plans.py` and `state.py` at that commit.
+Sync commit: `e9e250c` (main). Since `ca0ff17` only plan creation, a log level and plan-file shape validation changed, none of which the model covers. The spec describes `src/file_goblin/plans.py` and `state.py` as of that commit, when the package was still `src/jev_file_organizer`; the rename changed no covered logic.
 
 | Spec | Code |
 | --- | --- |
@@ -64,7 +64,7 @@ scripts/check_tla.sh --mutants  # each deliberate bug is caught, and the real co
 
 The script uses `$TLA_JAR` (which must exist), then `/opt/tla/tla2tools.jar`, then a cached copy. It downloads TLA+ tools v1.8.0 only if none exists, and always verifies the sha256. It needs Java 11 or newer. The `Mutants` constant lists the deliberate bugs. Each row in the script first runs the code (`Mutants = {}`), which must exit 0. Then it runs the mutant, which must exit 12 (invariant) or 13 (temporal property) and name the expected property. On any mismatch it prints TLC's output.
 
-Liveness runs with one process because checking it with two takes about 90 s. The flock lets a second JFO process act only after the first has released it or died, and all per-process state resets then, so one process reaches the same behaviours. The `no_lock` mutant runs with two. Running TLC directly on `specs/PlanLifecycle.cfg` checks everything with two processes.
+Liveness runs with one process because checking it with two takes about 90 s. The flock lets a second File Goblin process act only after the first has released it or died, and all per-process state resets then, so one process reaches the same behaviours. The `no_lock` mutant runs with two. Running TLC directly on `specs/PlanLifecycle.cfg` checks everything with two processes.
 
 At the sync commit both checks pass: 225,185 distinct states for the invariants and 115,906 for liveness, depth 77.
 

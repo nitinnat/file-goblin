@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-source_package="${JFO_SOURCE:-${1:-jev-file-organizer}}"
+source_package="${JFO_SOURCE:-${1:-filing-goblin}}"
 python_version="${JFO_PYTHON_VERSION:-3.13}"
 
 if command -v uv >/dev/null 2>&1; then
@@ -9,7 +9,7 @@ if command -v uv >/dev/null 2>&1; then
 elif command -v pipx >/dev/null 2>&1; then
     python_command="python$python_version"
     if ! command -v "$python_command" >/dev/null 2>&1; then
-        echo "JFO requires Python 3.12 or 3.13. Install uv or $python_command first." >&2
+        echo "File Goblin requires Python 3.12 or 3.13. Install uv or $python_command first." >&2
         exit 1
     fi
     pipx install --force --python "$python_command" "$source_package"
@@ -19,5 +19,5 @@ else
 fi
 
 echo
-echo "JFO installed. Verify it with: jfo doctor"
+echo "File Goblin installed. Verify it with: jfo doctor"
 echo "Configure your API key with: jfo configure"

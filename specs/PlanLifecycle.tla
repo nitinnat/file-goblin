@@ -1,6 +1,6 @@
 ---------------------------- MODULE PlanLifecycle ----------------------------
 (***************************************************************************)
-(* The plan lifecycle of src/jev_file_organizer/plans.py: PlanStore.apply, *)
+(* The plan lifecycle of src/file_goblin/plans.py: PlanStore.apply,        *)
 (* undo, _roll_back, _status, Journal.step, check_undo, remove_owned_folder *)
 (* and move_no_replace.  One plan creates two folders (new, new/sub) and   *)
 (* moves two files (src/a -> new/a, src/b -> new/sub/b).  Each folder is  *)
@@ -14,16 +14,17 @@
 (*                                                                         *)
 (* Safety, at every reachable state:                                       *)
 (*   NoFileLost      every original file is reachable by some name.        *)
-(*   NoClobber       JFO never replaces or removes a file or folder        *)
-(*                   another process created.                              *)
-(*   Containment     JFO never creates a name outside the root.           *)
+(*   NoClobber       File Goblin never replaces or removes a file or       *)
+(*                   folder another process created.                       *)
+(*   Containment     File Goblin never creates a name outside the root.   *)
 (*   ApplyAtomicity  status preview means the pre-apply tree (no moved     *)
-(*                   file, staging folder, or empty JFO folder left);      *)
+(*                   file, staging folder, or empty File Goblin folder     *)
+(*                   left);                                                *)
 (*                   status applied means the post-apply tree.             *)
 (*   UndoRestores    status undone means every file is back at its         *)
-(*                   original path and nothing JFO made is left.           *)
-(*   (A JFO-created folder that holds an outside process's file is left   *)
-(*   in place on purpose; NothingLeft only forbids empty ones.)            *)
+(*                   original path and nothing File Goblin made is left.   *)
+(*   (A folder File Goblin created that holds an outside process's file is *)
+(*   left in place on purpose; NothingLeft only forbids empty ones.)       *)
 (* Liveness, if the user keeps rerunning jfo apply and jfo undo:           *)
 (*   RollbackFinishes  a plan left applying by a dead process ends in      *)
 (*                     preview, unless one of _roll_back's refusals holds   *)
@@ -51,7 +52,7 @@
 EXTENDS Naturals, Sequences, FiniteSets
 
 CONSTANTS
-    Procs,       \* JFO processes the user may start
+    Procs,       \* File Goblin processes the user may start
     MaxCrashes,  \* bound on kills, Ctrl-C presses and power losses
     EnvBudget,   \* bound on outside-process actions
     Tampered,    \* TRUE: the plan file may name a destination outside the root
@@ -93,7 +94,7 @@ Above == [p \in FilePaths \cup DirPaths |->
               [] OTHER -> {}]
 InRoot(p) == p # "../b"
 EnvId(p) == "env:" \o p
-JfoId(d) == "jfo:" \o d                             \* identity of the folder JFO staged for d
+JfoId(d) == "jfo:" \o d                             \* identity of the folder File Goblin staged for d
 Statuses == {"preview", "applying", "applied", "undoing", "undone"}
 Refused == {"applied", "undoing", "undone"}         \* APPLY_REFUSALS
 
@@ -672,7 +673,7 @@ TypeOK ==
 
 \* f is at p, and every other name for it is one the user made.
 OnlyAt(f, p) == fs[p] = f /\ \A q \in FilePaths \ {p} : fs[q] = f => <<q, f>> \in envNames
-\* No folder JFO created (planned or staging) is left empty. One that holds an
+\* No folder File Goblin created (planned or staging) is left empty. One that holds an
 \* outside process's file may stay.
 NothingLeft == \A d \in DirPaths : dirs[d] \in {JfoId(x) : x \in Folders} => ~Empty(d)
 
@@ -705,7 +706,7 @@ UndoRefuses ==
            \/ f \in edited
            \/ fs[Dst[f]] # f
 
-Dead == \A p \in Procs : pc[p] = "idle"              \* no JFO process is running
+Dead == \A p \in Procs : pc[p] = "idle"              \* no File Goblin process is running
 RollbackFinishes == Status = "applying" /\ Dead ~> (Status = "preview" \/ RollbackRefuses)
 UndoFinishes == Status = "undoing" ~> (Status = "undone" \/ UndoRefuses)
 =============================================================================
