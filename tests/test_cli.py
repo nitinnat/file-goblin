@@ -21,15 +21,15 @@ from typesafe_sdk import (
     TypeSafeRateLimitError,
 )
 
-import jev_file_organizer.classifier as classifier_module
-import jev_file_organizer.cli as cli
-from jev_file_organizer import config, plans
-from jev_file_organizer.cli import app
-from jev_file_organizer.extraction import TextExtractor
-from jev_file_organizer.folder_config import FolderGuidance
-from jev_file_organizer.models import Decision, DecisionStatus, FileEvidence, FolderOption
-from jev_file_organizer.organizer import create_plan
-from jev_file_organizer.plans import PlanStore
+import file_goblin.classifier as classifier_module
+import file_goblin.cli as cli
+from file_goblin import config, plans
+from file_goblin.cli import app
+from file_goblin.extraction import TextExtractor
+from file_goblin.folder_config import FolderGuidance
+from file_goblin.models import Decision, DecisionStatus, FileEvidence, FolderOption
+from file_goblin.organizer import create_plan
+from file_goblin.plans import PlanStore
 
 runner = CliRunner()
 
@@ -44,7 +44,7 @@ def test_cli_import_defers_document_and_model_dependencies() -> None:
             sys.executable,
             "-c",
             (
-                "import sys; import jev_file_organizer.cli; "
+                "import sys; import file_goblin.cli; "
                 "print('markitdown' in sys.modules, 'onnxruntime' in sys.modules, "
                 "'typesafe_sdk' in sys.modules)"
             ),
@@ -61,7 +61,7 @@ def test_version_is_available_without_configuration() -> None:
     result = runner.invoke(app, ["--version"])
 
     assert result.exit_code == 0
-    assert click.unstyle(result.stdout).strip() == version("jev-file-organizer")
+    assert click.unstyle(result.stdout).strip() == version("filing-goblin")
 
 
 def test_doctor_reports_missing_credentials(tmp_path: Path, monkeypatch) -> None:
@@ -795,7 +795,7 @@ def test_malformed_plan_files_are_skipped(
     result = runner.invoke(app, [*arguments, "--path", str(tmp_path)])
 
     assert result.exit_code == exit_code
-    assert "not a JFO plan" in normalized(result.stderr)
+    assert "not a File Goblin plan" in normalized(result.stderr)
     assert result.exception is None or isinstance(result.exception, SystemExit)
 
 

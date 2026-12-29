@@ -12,10 +12,10 @@ import click
 import pytest
 from typer.testing import CliRunner
 
-from jev_file_organizer import plans, state
-from jev_file_organizer.cli import app
-from jev_file_organizer.models import Decision, DecisionStatus, ProposedFolder
-from jev_file_organizer.plans import PlanError, PlanStore
+from file_goblin import plans, state
+from file_goblin.cli import app
+from file_goblin.models import Decision, DecisionStatus, ProposedFolder
+from file_goblin.plans import PlanError, PlanStore
 
 
 def decision_for(source: Path, destination: Path) -> Decision:
@@ -250,7 +250,7 @@ CHILD = """
 import os, signal, sys
 from itertools import count
 from pathlib import Path
-from jev_file_organizer import plans, state
+from file_goblin import plans, state
 
 home, root, plan_id, action, mode, kill_at = sys.argv[1:]
 state.user_state_path = lambda name: Path(home) / name

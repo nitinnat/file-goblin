@@ -36,7 +36,7 @@ if TYPE_CHECKING:
     from .organizer import Progress
 
 MIN_THRESHOLD = 0.70
-PACKAGE_NAME = "jev-file-organizer"
+PACKAGE_NAME = "filing-goblin"
 PREVIEW_ROWS = 50
 STATUS_LABELS = {
     DecisionStatus.MOVE: "[green]move[/green]",
@@ -62,7 +62,7 @@ app = typer.Typer(
     no_args_is_help=False,
     pretty_exceptions_show_locals=False,
 )
-cache_app = typer.Typer(help="Inspect or clear JFO's local extraction caches.")
+cache_app = typer.Typer(help="Inspect or clear File Goblin's local extraction caches.")
 app.add_typer(cache_app, name="cache")
 
 Threshold = Annotated[
@@ -101,7 +101,7 @@ def main(
         bool,
         typer.Option(
             "--version",
-            help="Show the installed JFO version and exit.",
+            help="Show the installed File Goblin version and exit.",
             is_eager=True,
         ),
     ] = False,
@@ -259,7 +259,7 @@ def doctor(
     root = validated_root(path)
     api_configured = configured_api_key() is not None
     checks = [
-        ("JFO", version(PACKAGE_NAME), True),
+        ("File Goblin", version(PACKAGE_NAME), True),
         ("Python", sys.version.split()[0], (3, 12) <= sys.version_info[:2] < (3, 14)),
         (
             "TypeSafe API key",
@@ -268,7 +268,7 @@ def doctor(
         ),
         ("Folder", str(root), os.access(root, os.R_OK | os.W_OK)),
     ]
-    table = Table(title="JFO doctor", header_style="bold cyan")
+    table = Table(title="File Goblin doctor", header_style="bold cyan")
     table.add_column("Check")
     table.add_column("Result")
     table.add_column("Status")
@@ -449,7 +449,7 @@ def clear_cache(
         bool, typer.Option("--all", help="Remove every folder's cache, even for deleted folders.")
     ] = False,
 ) -> None:
-    """Remove regenerable JFO caches, leaving plans and user files untouched."""
+    """Remove regenerable File Goblin caches, leaving plans and user files untouched."""
     from .cache import clear_all_caches, clear_caches
 
     if everything:

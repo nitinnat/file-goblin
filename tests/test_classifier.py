@@ -5,11 +5,11 @@ from types import SimpleNamespace
 
 import pytest
 
-from jev_file_organizer.classifier import JevClassifier
-from jev_file_organizer.discovery import DiscoveryCorpus, WordStat
-from jev_file_organizer.folder_config import FolderGuidance
-from jev_file_organizer.models import DecisionStatus, FileEvidence, FolderOption
-from jev_file_organizer.privacy import PrivacyPolicy
+from file_goblin.classifier import JevClassifier
+from file_goblin.discovery import DiscoveryCorpus, WordStat
+from file_goblin.folder_config import FolderGuidance
+from file_goblin.models import DecisionStatus, FileEvidence, FolderOption
+from file_goblin.privacy import PrivacyPolicy
 
 
 class FakeDiscoveryClient:

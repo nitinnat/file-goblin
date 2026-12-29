@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from jev_file_organizer import config
+from file_goblin import config
 
 IMPORT_EXTRACTION_AND_RESOLVE = """
 import os, sys
@@ -13,7 +13,7 @@ import os, sys
 opened = []
 sys.addaudithook(lambda event, args: event == "open" and opened.append(str(args[0])))
 
-from jev_file_organizer import config, extraction
+from file_goblin import config, extraction
 
 print(config.resolve_api_key(), os.getenv("TYPESAFE_BASE_URL"))
 print([path for path in opened if path.endswith(".env")])

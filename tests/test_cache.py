@@ -6,16 +6,16 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from jev_file_organizer import state
-from jev_file_organizer.cache import cache_paths, clear_caches
-from jev_file_organizer.cli import app
-from jev_file_organizer.discovery import DiscoveryCorpus
-from jev_file_organizer.extraction import TextExtractor, limit_pages
-from jev_file_organizer.folder_config import FolderGuidance
-from jev_file_organizer.models import Decision, DecisionStatus, FileEvidence, FolderOption
-from jev_file_organizer.organizer import create_intelligent_plan
-from jev_file_organizer.plans import PlanStore
-from jev_file_organizer.privacy import DEFAULT_EXCLUDES, PrivacyPolicy
+from file_goblin import state
+from file_goblin.cache import cache_paths, clear_caches
+from file_goblin.cli import app
+from file_goblin.discovery import DiscoveryCorpus
+from file_goblin.extraction import TextExtractor, limit_pages
+from file_goblin.folder_config import FolderGuidance
+from file_goblin.models import Decision, DecisionStatus, FileEvidence, FolderOption
+from file_goblin.organizer import create_intelligent_plan
+from file_goblin.plans import PlanStore
+from file_goblin.privacy import DEFAULT_EXCLUDES, PrivacyPolicy
 
 
 def test_cache_reuses_unchanged_extraction_and_invalidates_changes(tmp_path: Path) -> None:
@@ -289,7 +289,7 @@ def test_symlinked_state_directory_is_refused(tmp_path: Path) -> None:
     for command in (["payloads", str(tmp_path)], ["cache", "clear", "--all"]):
         result = CliRunner().invoke(app, command)
         assert result.exit_code != 0
-        assert "symlinked JFO state directory" in result.output
+        assert "symlinked File Goblin state directory" in result.output
         assert isinstance(result.exception, SystemExit)
     assert list(foreign.iterdir()) == []
 

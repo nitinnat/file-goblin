@@ -501,7 +501,7 @@ def read_plan(path: Path) -> dict[str, object]:
     except (OSError, ValueError) as error:
         raise PlanError(f"unreadable plan file {path.name}: {error}") from error
     if not valid_plan(document):
-        raise PlanError(f"unreadable plan file {path.name}: not a JFO plan")
+        raise PlanError(f"unreadable plan file {path.name}: not a File Goblin plan")
     return document
 
 
@@ -602,7 +602,8 @@ def move_no_replace(source: Path, target: Path) -> None:
             raise
         raise PlanError(
             f"cannot move {source} to {target}: the filesystem has no atomic rename that "
-            f"refuses to replace files ({error.strerror}), and JFO will not risk an overwrite"
+            f"refuses to replace files ({error.strerror}), and File Goblin will not risk "
+            "an overwrite"
         ) from error
 
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Model-check specs/PlanLifecycle.tla with TLC.
 #   scripts/check_tla.sh            check specs/PlanLifecycle.cfg: invariants with its processes,
-#                                   liveness with one (the flock serialises JFO processes);
+#                                   liveness with one (the flock serialises File Goblin processes);
 #                                   non-zero exit on any violation
 #   scripts/check_tla.sh --mutants  confirm every deliberate bug is still caught
 set -euo pipefail
