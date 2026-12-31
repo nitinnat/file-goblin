@@ -37,7 +37,7 @@ jfo = "file_goblin.cli:app"
 packages = [{ include = "file_goblin", from = "src" }]
 
 [tool.poetry.group.dev.dependencies]
-pytest = "^9.0.3"
+pytest = "^9.2.0"
 ruff = "^0.13.1"
 
 [build-system]
